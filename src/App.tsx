@@ -43,7 +43,9 @@ export default function App() {
           Tooltip Button
         </TooltipButton>
 
-        <AlbumLoader></AlbumLoader>
+        <FancyWrapper>
+          <AlbumLoader></AlbumLoader>
+        </FancyWrapper>
 
         <FancyWrapper>
           <div className="two-posts">

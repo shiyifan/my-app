@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import styles from './PostCriterias.module.css';
+import { slowdown } from './utils';
 
 export function PostSearchCriteriaDecl({
   loading,
@@ -49,7 +50,9 @@ export function PostSearchCriteria({ loading, onQuery }: { loading: boolean; onQ
         className={styles['post-criteria-input-id']}
         type="number"
         value={inputId}
-        onChange={e => setInputId(e.target.value)}
+        onChange={e => {
+          setInputId(e.target.value);
+        }}
         placeholder="Please input the user ID"
       />
 

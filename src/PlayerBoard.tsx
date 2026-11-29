@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import styles from './PlayerBoard.module.css';
+import { slowdown } from './utils';
 
 export default function PlayerBoard() {
   const [firstHidden, setFirstHidden] = useState(false);
@@ -23,7 +24,13 @@ function ScoreCounter({ playerName }: { playerName: string }) {
     <div className={styles['score-counter']}>
       <h1 className={styles['player-name']}>{playerName}</h1>
       <p className={styles['score']}>{count}</p>
-      <button onClick={() => setCount(count + 1)}>Add</button>
+      <button
+        onClick={() => {
+          setCount(count + 1);
+        }}
+      >
+        Add
+      </button>
     </div>
   );
 }

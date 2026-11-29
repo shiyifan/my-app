@@ -1,4 +1,4 @@
-import { Suspense, use, useState } from 'react';
+import { Suspense, use, useDeferredValue, useState } from 'react';
 import { postAlbums } from './requests';
 import type { Album } from './data';
 import { slowdown } from './utils';
@@ -9,27 +9,22 @@ export default function AlbumLoader() {
 
   // const isPending = deferredInput !== input;
 
-  const albumsJsx = <Albums suffix={input} />;
-  console.log('jsx: ', albumsJsx);
-
   return (
     <div>
+      <h3>Suspense</h3>
+      <div></div>
       <input type="text" value={input} onChange={e => setInput(e.target.value)} />
       {/* {isPending && '...'} */}
-      {
-        <Suspense fallback={<h3>Loading...</h3>}>
-          {/* <Albums suffix={input} /> */}
-          {albumsJsx}
-        </Suspense>
-      }
+
+      <Suspense fallback={<h3>Loading...</h3>}>
+        <Albums suffix={input} />
+      </Suspense>
     </div>
   );
 }
 
 function Albums({ suffix }: { suffix: string }) {
-  const p = postAlbums(`/albums/${suffix}`);
-  console.log('p: ', Object.assign({}, p));
-  const albums = use<Album[]>(p);
+  const albums = use<Album[]>(postAlbums(`/albums/${suffix}`));
 
   const items = albums.map(a => {
     return (
