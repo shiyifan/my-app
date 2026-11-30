@@ -5,6 +5,7 @@ import { slowdown } from './utils';
 
 import styles from './Albums.module.scss';
 import { Notes, NotesActivity } from './Notes';
+import CarBanner from './CarBanner';
 
 export default function AlbumLoader() {
   const [input, setInput] = useState('');
@@ -32,6 +33,10 @@ export default function AlbumLoader() {
         <div className={styles['suspense-item']}>
           <NotesActivity></NotesActivity>
           <Notes></Notes>
+        </div>
+
+        <div className={styles['suspense-item']}>
+          <CarBanner />
         </div>
       </div>
     </div>

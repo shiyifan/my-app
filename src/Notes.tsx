@@ -19,9 +19,9 @@ export function Notes() {
       <button onClick={() => setActMode(actMode === 'visible' ? 'hidden' : 'visible')}>Notes</button>
       <button onClick={() => setN(n => n + 1)}>Count</button>
 
-      <Activity mode={actMode}>
-        <NoteForm quote={'Life Is Strange, ' + n} />
-      </Activity>
+      {/* <Activity mode={actMode}> */}
+      {actMode === 'visible' && <NoteForm quote={'Life Is Strange, ' + n} />}
+      {/* </Activity> */}
     </div>
   );
 }
