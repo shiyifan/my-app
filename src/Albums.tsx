@@ -1,23 +1,20 @@
-import { Suspense, use, useDeferredValue, useState } from 'react';
+import { Suspense, use, useDeferredValue, useEffect, useState, ViewTransition } from 'react';
 import { postAlbums } from './requests';
 import type { Album } from './data';
 import { slowdown } from './utils';
 
 import styles from './Albums.module.scss';
+import { Notes, NotesActivity } from './Notes';
 
 export default function AlbumLoader() {
   const [input, setInput] = useState('');
-  // const deferredInput = useDeferredValue(input);
-
-  // const isPending = deferredInput !== input;
 
   return (
     <div>
-      <h3>Suspense</h3>
+      <h3 className={styles['title']}>Suspense and Others...</h3>
       <div className={styles['suspense-wrapper']}>
         <div className={styles['suspense-item']}>
           <input type="text" value={input} onChange={e => setInput(e.target.value)} />
-          {/* {isPending && '...'} */}
 
           <Suspense fallback={<h3>Loading...</h3>}>
             <Albums suffix={input} />
@@ -25,9 +22,16 @@ export default function AlbumLoader() {
         </div>
 
         <div className={styles['suspense-item']}>
-          <Suspense fallback={<h3>...Loading...</h3>}>
-            <Reception />
-          </Suspense>
+          <ViewTransition>
+            <Suspense fallback={<h3>...Loading...</h3>}>
+              <Quote />
+            </Suspense>
+          </ViewTransition>
+        </div>
+
+        <div className={styles['suspense-item']}>
+          <NotesActivity></NotesActivity>
+          <Notes></Notes>
         </div>
       </div>
     </div>
@@ -36,6 +40,10 @@ export default function AlbumLoader() {
 
 function Albums({ suffix }: { suffix: string }) {
   const albums = use<Album[]>(postAlbums(`/albums/${suffix}`));
+
+  if (albums.length === 0) {
+    return null;
+  }
 
   const items = albums.map(a => {
     return (
@@ -48,17 +56,12 @@ function Albums({ suffix }: { suffix: string }) {
   return <ul>{items}</ul>;
 }
 
-function Reception() {
+function Quote() {
+  const styleHref = 'https://fonts.googleapis.com/css2?family=Caveat&display=swap&t=' + Date.now();
   return (
-    <div>
-      <div>
-        <button>One</button>
-        <span></span>
-      </div>
-      <div>
-        <button>Two</button>
-        <span></span>
-      </div>
-    </div>
+    <>
+      <link rel="stylesheet" href={styleHref} precedence="default" />
+      <p className={styles['quote']}>The secret of Life</p>
+    </>
   );
 }

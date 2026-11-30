@@ -1,4 +1,15 @@
+.title {
+  margin-block: 0.4em;
+}
+
 .suspense-wrapper {
   display: flex;
   flex-flow: row nowrap;
+  column-gap: 2em;
+}
+
+.quote {
+  font-family: Caveat, sans-serif;
+  margin-block: 0.2em;
+  font-size: 1.2em;
 }
