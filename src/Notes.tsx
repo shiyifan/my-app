@@ -41,11 +41,6 @@ function SavedSwitcher({ children }: { children: ReactElement }) {
 function NoteForm({ quote = '' }: { quote?: string }) {
   const [notes, setNotes] = useState<string[]>([]);
 
-  useEffect(() => {
-    console.log('noteform effect');
-    return () => console.log('noteform effect cleanup');
-  });
-
   let noteListJsx;
   if (notes.length === 0) {
     noteListJsx = null;
