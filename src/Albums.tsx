@@ -1,4 +1,4 @@
-import { Suspense, use, useDeferredValue, useEffect, useState, ViewTransition } from 'react';
+import { memo, Suspense, use, useDeferredValue, useEffect, useState, ViewTransition } from 'react';
 import { postAlbums } from './requests';
 import type { Album } from './data';
 import { slowdown } from './utils';
@@ -66,7 +66,7 @@ function Albums({ suffix }: { suffix: string }) {
   return <ul>{items}</ul>;
 }
 
-function Quote() {
+const Quote = memo(function Quote() {
   const styleHref = 'https://fonts.googleapis.com/css2?family=Caveat&display=swap&t=' + Date.now();
   return (
     <>
@@ -74,4 +74,4 @@ function Quote() {
       <p className={styles['quote']}>The secret of Life</p>
     </>
   );
-}
+});

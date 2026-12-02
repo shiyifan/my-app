@@ -25,6 +25,5 @@ export default function CarBanner() {
 }
 
 function CarItems() {
-  slowdown(200);
   return <li>Audi A5</li>;
 }
