@@ -1,7 +1,8 @@
 import { lazy, Suspense, use, useId, useState } from 'react';
 import { ApiKeyContext } from './contexts';
+import DeliShopMenu from './DeliShopMenu';
 
-const DeliShopMenu = lazy(() => import('./DeliShopMenu'));
+// const DeliShopMenu = lazy(() => import('./DeliShopMenu'));
 
 export default function DeliShop() {
   const showId = useId();

@@ -71,14 +71,14 @@ function randTimeout(min = 500, range = 1000) {
   return Math.floor(Math.random() * range + min);
 }
 
-const cachedAlbums = new Map();
+const cache = new Map();
 export function postAlbums(url: string): Promise<Album[]> {
-  if (cachedAlbums.get(url) != null) {
-    return cachedAlbums.get(url);
+  if (cache.get(url) != null) {
+    return cache.get(url);
   }
 
   const albums = getAlbums(url);
-  cachedAlbums.set(url, albums);
+  cache.set(url, albums);
   return albums;
 
   async function getAlbums(url: string) {
@@ -91,4 +91,21 @@ export function postAlbums(url: string): Promise<Album[]> {
 
     return beatlesAlbums.filter(a => a.year === Number(y));
   }
+}
+
+export function requestForMenu(): Promise<string> {
+  const url = '/menu';
+
+  if (cache.get(url) != null) {
+    console.log('cached menu');
+    return cache.get(url);
+  }
+  console.log('new menu');
+
+  const request = new Promise<string>((res, rej) => {
+    setTimeout(() => res('Pork, Beef And Mutton!'), 2000);
+  });
+  cache.set(url, request);
+
+  return request;
 }
