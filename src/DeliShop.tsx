@@ -8,12 +8,13 @@ export default function DeliShop() {
   const showId = useId();
   const [showMenu, setShowMenu] = useState(false);
 
-  const apiKey = use(ApiKeyContext).apiKey;
+
 
   return (
     <>
       <input id={showId} type="checkbox" checked={showMenu} onChange={() => setShowMenu(s => !s)} />
-      <label htmlFor={showId}>Show Menu</label>({apiKey})
+      <label htmlFor={showId}>Show Menu</label>
+      <button>Refresh</button>
       <Suspense fallback={<h4>Menu Loading...</h4>}>{showMenu && <DeliShopMenu />}</Suspense>
     </>
   );

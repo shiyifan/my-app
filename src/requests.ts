@@ -97,10 +97,23 @@ export function requestForMenu(): Promise<string> {
   const url = '/menu';
 
   if (cache.get(url) != null) {
-    console.log('cached menu');
     return cache.get(url);
   }
-  console.log('new menu');
+
+  const request = new Promise<string>((res, rej) => {
+    setTimeout(() => res('Pork, Beef And Mutton!'), 2000);
+  });
+  cache.set(url, request);
+
+  return request;
+}
+
+export function refetchMenu(): Promise<string> {
+  const url = '/menu';
+
+  if (cache.has(url)) {
+    cache.delete(url);
+  }
 
   const request = new Promise<string>((res, rej) => {
     setTimeout(() => res('Pork, Beef And Mutton!'), 2000);
