@@ -1,4 +1,4 @@
-import { lazy, Suspense, use, useId, useState, useTransition } from 'react';
+import { Activity, lazy, Suspense, use, useId, useState, useTransition } from 'react';
 import { ApiKeyContext } from './contexts';
 import DeliShopMenu from './DeliShopMenu';
 import { refetchMenu, requestForMenu } from './requests';
