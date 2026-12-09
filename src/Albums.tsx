@@ -7,6 +7,7 @@ import styles from './Albums.module.scss';
 import { Notes, NotesActivity } from './Notes';
 import CarBanner from './CarBanner';
 import DeliShop from './DeliShop';
+import InnerHTML from './InnerHTML';
 
 export default function AlbumLoader() {
   const [input, setInput] = useState('');
@@ -42,6 +43,10 @@ export default function AlbumLoader() {
 
         <div className={styles['suspense-item']}>
           <DeliShop></DeliShop>
+        </div>
+
+        <div className={styles['suspense-item']}>
+          <InnerHTML />
         </div>
       </div>
     </div>
