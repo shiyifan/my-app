@@ -17,6 +17,7 @@ import Movies from './Movies.js';
 import OrderCalc from './OrderCalc.js';
 import TooltipButton from './TooltipButton.js';
 import AlbumLoader from './Albums.js';
+import FancyBorder from './FancyBorder.js';
 
 export default function App() {
   const [index, setIndex] = useState(0);

@@ -1,25 +1,22 @@
-$gradient-glow: yellow, green, blue, purple, red;
+$gradient-clr-1: yellow;
+$gradient-clr-2: green;
+$gradient-clr-3: blue;
+$gradient-clr-4: purple;
+$gradient-clr-5: red;
+
+$gradient-glow: $gradient-clr-1, $gradient-clr-2, $gradient-clr-3, $gradient-clr-4, $gradient-clr-5, $gradient-clr-1;
 $glow-intensity: 0.175 !default;
 $glow-size: 1rem !default;
 $border-width: 2px !default;
 
-@mixin gradient-clr($inital-clr) {
-  syntax: '<color>';
-  inherits: true;
-}
-
-@property --clr-1 {
-}
-@property --clr-2 {
-}
-@property --clr-3 {
-}
-@property --clr-4 {
-}
-@property --clr-5 {
+@property --glow-angle {
+  syntax: '<angle>';
+  inhertis: true;
 }
 
 .glowing-border {
+  --glow-angle: -90deg;
+
   margin-block: 2rem;
   padding: 3rem 2rem;
   max-width: 60ch;
@@ -27,10 +24,9 @@ $border-width: 2px !default;
   border: $border-width solid transparent;
   background:
     linear-gradient(canvas 0 0) padding-box,
-    conic-gradient(from -90deg, $gradient-glow) border-box;
+    conic-gradient(from var(--glow-angle), $gradient-glow) border-box;
 
-  border-radius: 0 100vw 100vw 0;
-  border-left: 0;
+  border-radius: 100vw 100vw 100vw 100vw;
 
   position: relative;
   isolation: isolate;
@@ -46,17 +42,15 @@ $border-width: 2px !default;
 .glowing-border::before {
   z-index: -1;
   background: canvas;
-  inset: 0.2rem;
-  left: 0;
-  scale: 1.2 1;
+  inset: 0.1rem;
   transform-origin: right;
   filter: blur($glow-size);
 }
 
 .glowing-border::after {
   z-index: -2;
-  background: conic-gradient(from -90deg, $gradient-glow) border-box;
-  inset: -1rem;
+  background: conic-gradient(from var(--glow-angle), $gradient-glow) border-box;
+  inset: -0.7rem;
   opacity: $glow-intensity;
   filter: blur($glow-size);
 }
