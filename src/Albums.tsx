@@ -9,6 +9,7 @@ import CarBanner from './CarBanner';
 import DeliShop from './DeliShop';
 import InnerHTML from './InnerHTML';
 import FancyBorder from './FancyBorder';
+import AlbumPurchase from './AlbumPurchase';
 
 export default function AlbumLoader() {
   const [input, setInput] = useState('');
@@ -54,6 +55,10 @@ export default function AlbumLoader() {
           <FancyBorder>
             <h1>What's happening?</h1>
           </FancyBorder>
+        </div>
+
+        <div className={styles['suspense-item']}>
+          <AlbumPurchase />
         </div>
       </div>
     </div>
