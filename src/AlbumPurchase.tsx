@@ -1,34 +1,11 @@
 import { useId, type SubmitEvent } from 'react';
+import chalk from 'chalk';
+import { useFormStatus } from 'react-dom';
 
 export default function AlbumPurchase() {
-  const [nameId, cnId, usId, shipId] = [useId(), useId(), useId(), useId()];
-
   return (
-    <form action={action} onSubmit={handleSubmit}>
-      <fieldset>
-        <legend>Information</legend>
-
-        <label htmlFor={nameId}>Name:</label>
-        <input type="text" name="name" id={nameId} />
-
-        <div>
-          <label>Select a country:</label>
-          <input type="radio" name="country" value="cn" id={cnId} />
-          <label htmlFor={cnId}>CN</label>
-          <input type="radio" name="country" value="us" id={usId} />
-          <label htmlFor={usId}>US</label>
-        </div>
-
-        <label htmlFor={shipId}>Shipping:</label>
-        <select name="shipping" id={shipId}>
-          <option value="DHL">DHL</option>
-          <option value="Fedex">Fedex</option>
-          <option value="US Post">US Post</option>
-        </select>
-
-        <hr />
-        <input type="submit" value="Submit" />
-      </fieldset>
+    <form action={action} onSubmit={handleSubmit} autoComplete="off">
+      <AlbumPurchaseFields />
     </form>
   );
 
@@ -41,11 +18,45 @@ export default function AlbumPurchase() {
     console.log('input action');
   }
 
-  function action(formData: FormData) {
+  async function action(formData: FormData) {
     let values = '';
     for (const [k, v] of formData) {
-      values += `${k}: ${v}, `;
+      values += `${chalk.blue(k)}: ${v}, `;
     }
-    console.log('action: ', values);
+    console.log(`action: ${values}`);
+
+    await new Promise(r => setTimeout(r, 1000));
   }
+}
+
+function AlbumPurchaseFields() {
+  const [nameId, cnId, usId, shipId] = [useId(), useId(), useId(), useId()];
+  const { pending } = useFormStatus();
+
+  return (
+    <fieldset disabled={pending}>
+      <legend>Information</legend>
+
+      <label htmlFor={nameId}>Name:</label>
+      <input type="text" name="name" id={nameId} />
+
+      <div>
+        <label>Select a country:</label>
+        <input type="radio" name="country" value="cn" id={cnId} />
+        <label htmlFor={cnId}>CN</label>
+        <input type="radio" name="country" value="us" id={usId} />
+        <label htmlFor={usId}>US</label>
+      </div>
+
+      <label htmlFor={shipId}>Shipping:</label>
+      <select name="shipping" id={shipId}>
+        <option value="DHL">DHL</option>
+        <option value="Fedex">Fedex</option>
+        <option value="US Post">US Post</option>
+      </select>
+
+      <hr />
+      <input type="submit" value="Submit" />
+    </fieldset>
+  );
 }
