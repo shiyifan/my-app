@@ -42,6 +42,10 @@ export default function AlbumPurchase() {
   }
 
   function action(formData: FormData) {
-    console.log('action: ', formData.get('shipping'));
+    let values = '';
+    for (const [k, v] of formData) {
+      values += `${k}: ${v}, `;
+    }
+    console.log('action: ', values);
   }
 }
