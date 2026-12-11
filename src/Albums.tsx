@@ -27,6 +27,10 @@ export default function AlbumLoader() {
         </div>
 
         <div className={styles['suspense-item']}>
+          <AlbumPurchase />
+        </div>
+
+        <div className={styles['suspense-item']}>
           <ViewTransition>
             <Suspense fallback={<h3>...Loading...</h3>}>
               <Quote />
@@ -55,10 +59,6 @@ export default function AlbumLoader() {
           <FancyBorder>
             <h1>What's happening?</h1>
           </FancyBorder>
-        </div>
-
-        <div className={styles['suspense-item']}>
-          <AlbumPurchase />
         </div>
       </div>
     </div>

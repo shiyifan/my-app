@@ -1,25 +1,18 @@
-import { useId, type SubmitEvent } from 'react';
+import { useActionState, useId, type SubmitEvent } from 'react';
 import chalk from 'chalk';
 import { useFormStatus } from 'react-dom';
-import styles from './AlbumPurchase.module.scss'
+import styles from './AlbumPurchase.module.scss';
 
 export default function AlbumPurchase() {
+  const [] = useActionState(purchaseReducer, {});
+
   return (
-    <form action={action} onSubmit={handleSubmit} className={styles['album-purchase']} autoComplete="off">
-      <AlbumPurchaseFields />
+    <form action={purchase} className={styles['album-purchase']} autoComplete="off">
+      <AlbumPurchaseFields saveAction={save} />
     </form>
   );
 
-  function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
-    // e.preventDefault();
-    console.log('on submit');
-  }
-
-  function inputAction() {
-    console.log('input action');
-  }
-
-  async function action(formData: FormData) {
+  async function purchase(formData: FormData) {
     let values = '';
     for (const [k, v] of formData) {
       values += `${chalk.blue(k)}: ${v}, `;
@@ -28,9 +21,13 @@ export default function AlbumPurchase() {
 
     await new Promise(r => setTimeout(r, 1000));
   }
+
+  async function save(formData: FormData) {
+    console.log('save action');
+  }
 }
 
-function AlbumPurchaseFields() {
+function AlbumPurchaseFields({ saveAction }: { saveAction: ActionFunc }) {
   const [nameId, cnId, usId, shipId] = [useId(), useId(), useId(), useId()];
   const { pending } = useFormStatus();
 
@@ -43,21 +40,28 @@ function AlbumPurchaseFields() {
 
       <div>
         <label>Select a country:</label>
-        <input type="radio" name="country" value="cn" id={cnId} />
+        <input type="radio" name="country" value="cn" id={cnId} required />
         <label htmlFor={cnId}>CN</label>
         <input type="radio" name="country" value="us" id={usId} />
         <label htmlFor={usId}>US</label>
       </div>
 
       <label htmlFor={shipId}>Shipping:</label>
-      <select name="shipping" id={shipId} defaultValue={['Fedex']} multiple>
+      <select name="shipping" id={shipId}>
+        <option value="">-</option>
         <option value="DHL">DHL</option>
         <option value="Fedex">Fedex</option>
         <option value="US Post">US Post</option>
       </select>
 
       <hr />
+
       <input type="submit" value="Submit" />
+      <input type="submit" value="Save" formAction={saveAction} />
     </fieldset>
   );
 }
+
+async function purchaseReducer(prevState: FormData, payload) {}
+
+type ActionFunc = (formData: FormData) => void | Promise<void>;
