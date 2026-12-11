@@ -1,10 +1,11 @@
 import { useId, type SubmitEvent } from 'react';
 import chalk from 'chalk';
 import { useFormStatus } from 'react-dom';
+import styles from './AlbumPurchase.module.scss'
 
 export default function AlbumPurchase() {
   return (
-    <form action={action} onSubmit={handleSubmit} autoComplete="off">
+    <form action={action} onSubmit={handleSubmit} className={styles['album-purchase']} autoComplete="off">
       <AlbumPurchaseFields />
     </form>
   );
@@ -38,7 +39,7 @@ function AlbumPurchaseFields() {
       <legend>Information</legend>
 
       <label htmlFor={nameId}>Name:</label>
-      <input type="text" name="name" id={nameId} />
+      <input type="text" name="name" id={nameId} required />
 
       <div>
         <label>Select a country:</label>
@@ -49,7 +50,7 @@ function AlbumPurchaseFields() {
       </div>
 
       <label htmlFor={shipId}>Shipping:</label>
-      <select name="shipping" id={shipId} defaultValue={'Fedex'}>
+      <select name="shipping" id={shipId} defaultValue={['Fedex']} multiple>
         <option value="DHL">DHL</option>
         <option value="Fedex">Fedex</option>
         <option value="US Post">US Post</option>
