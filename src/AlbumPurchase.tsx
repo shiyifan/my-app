@@ -49,7 +49,7 @@ function AlbumPurchaseFields() {
       </div>
 
       <label htmlFor={shipId}>Shipping:</label>
-      <select name="shipping" id={shipId}>
+      <select name="shipping" id={shipId} defaultValue={'Fedex'}>
         <option value="DHL">DHL</option>
         <option value="Fedex">Fedex</option>
         <option value="US Post">US Post</option>
