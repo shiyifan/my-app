@@ -64,7 +64,7 @@ export default function Movies() {
           value={text}
           onChange={e => {
             // startTransition(() => setText(e.target.value));
-            setText(e.target.value);
+            setText(e.target.value.toUpperCase());
           }}
         />
       </div>
