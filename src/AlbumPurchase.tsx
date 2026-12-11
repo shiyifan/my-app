@@ -11,7 +11,7 @@ export default function AlbumPurchase() {
     msg: '',
     error: '',
   };
-  const [purchaseState, updatePurchase, isPending] = useActionState(purchaseReducer, stateDefault);
+  const [purchaseState, updatePurchase] = useActionState(purchaseReducer, stateDefault);
 
   return (
     <form action={data => updatePurchase({ type: 'submit', data })} className={styles['album-purchase']} autoComplete="off">
@@ -72,9 +72,7 @@ async function purchaseReducer(prevState: PurchaseActionState, payload: Purchase
 
   if (type === 'submit') {
     console.log(
-      `${chalk.blue.bold('name')}: ${name}, \
-${chalk.blue.bold('country')}: ${country}, \
-${chalk.blue.bold('shipping')}: ${shipping}`,
+      `${chalk.blue.bold('name')}: ${name}, ${chalk.blue.bold('country')}: ${country}, ${chalk.blue.bold('shipping')}: ${shipping}`,
     );
     await new Promise(r => setTimeout(r, 1500));
 
@@ -89,22 +87,18 @@ ${chalk.blue.bold('shipping')}: ${shipping}`,
 
   await new Promise(r => setTimeout(r, 1000));
 
-  if (
-    typeof name === 'string' &&
-    (country === 'cn' || country === 'us') &&
-    (shipping === 'DHL' || shipping === 'Fedex' || shipping === 'US Post')
-  ) {
-    return {
-      defaults: { name, country, shipping },
-      error: '',
-      msg: 'saved!',
-    };
+  if (name == null || typeof name === 'object') {
+    throw new Error("field 'name' must be string");
+  }
+
+  if (!((country === 'cn' || country === 'us') && (shipping === 'DHL' || shipping === 'Fedex' || shipping === 'US Post'))) {
+    throw new Error("wrong 'country' or 'shipping' value");
   }
 
   return {
     defaults: { name, country, shipping },
-    error: 'error!',
-    msg: '',
+    error: '',
+    msg: 'saved',
   };
 }
 
