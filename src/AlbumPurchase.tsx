@@ -1,33 +1,29 @@
-import { useActionState, useId, type SubmitEvent } from 'react';
+import { useActionState, useId, useState, type SubmitEvent } from 'react';
 import chalk from 'chalk';
 import { useFormStatus } from 'react-dom';
 import styles from './AlbumPurchase.module.scss';
 
+const formDefaults: PurchaseFormValue = { name: '', country: '', shipping: '' };
+
 export default function AlbumPurchase() {
-  const [] = useActionState(purchaseReducer, {});
+  const stateDefault: PurchaseActionState = {
+    defaults: { ...formDefaults },
+    msg: '',
+    error: '',
+  };
+  const [purchaseState, updatePurchase, isPending] = useActionState(purchaseReducer, stateDefault);
 
   return (
-    <form action={purchase} className={styles['album-purchase']} autoComplete="off">
-      <AlbumPurchaseFields saveAction={save} />
+    <form action={data => updatePurchase({ type: 'submit', data })} className={styles['album-purchase']} autoComplete="off">
+      <AlbumPurchaseFields defaultValues={purchaseState.defaults} saveAction={data => updatePurchase({ type: 'save', data })} />
+
+      {purchaseState.msg && <div>{purchaseState.msg}</div>}
+      {purchaseState.error && <div style={{ color: 'red' }}>{purchaseState.error}</div>}
     </form>
   );
-
-  async function purchase(formData: FormData) {
-    let values = '';
-    for (const [k, v] of formData) {
-      values += `${chalk.blue(k)}: ${v}, `;
-    }
-    console.log(`action: ${values}`);
-
-    await new Promise(r => setTimeout(r, 1000));
-  }
-
-  async function save(formData: FormData) {
-    console.log('save action');
-  }
 }
 
-function AlbumPurchaseFields({ saveAction }: { saveAction: ActionFunc }) {
+function AlbumPurchaseFields({ defaultValues, saveAction }: { defaultValues: PurchaseFormValue; saveAction: ActionFunc }) {
   const [nameId, cnId, usId, shipId] = [useId(), useId(), useId(), useId()];
   const { pending } = useFormStatus();
 
@@ -36,18 +32,23 @@ function AlbumPurchaseFields({ saveAction }: { saveAction: ActionFunc }) {
       <legend>Information</legend>
 
       <label htmlFor={nameId}>Name:</label>
-      <input type="text" name="name" id={nameId} required />
+      <input type="text" name="name" id={nameId} defaultValue={defaultValues.name} required />
 
       <div>
         <label>Select a country:</label>
-        <input type="radio" name="country" value="cn" id={cnId} required />
+        <input type="radio" name="country" value="cn" id={cnId} defaultChecked={defaultValues.country === 'cn'} required />
         <label htmlFor={cnId}>CN</label>
-        <input type="radio" name="country" value="us" id={usId} />
+        <input type="radio" name="country" value="us" id={usId} defaultChecked={defaultValues.country === 'us'} />
         <label htmlFor={usId}>US</label>
       </div>
 
       <label htmlFor={shipId}>Shipping:</label>
-      <select name="shipping" id={shipId}>
+      <select
+        key={defaultValues.shipping} /* 这里若不通过key来重置select,则无法更新select的"defaultValue" */
+        name="shipping"
+        id={shipId}
+        defaultValue={defaultValues.shipping}
+      >
         <option value="">-</option>
         <option value="DHL">DHL</option>
         <option value="Fedex">Fedex</option>
@@ -62,6 +63,66 @@ function AlbumPurchaseFields({ saveAction }: { saveAction: ActionFunc }) {
   );
 }
 
-async function purchaseReducer(prevState: FormData, payload) {}
+async function purchaseReducer(prevState: PurchaseActionState, payload: PurchasePayload): PurchaseActionState {
+  const { type, data } = payload;
+
+  const name = data.get('name');
+  const country = data.get('country');
+  const shipping = data.get('shipping');
+
+  if (type === 'submit') {
+    console.log(
+      `${chalk.blue.bold('name')}: ${name}, \
+${chalk.blue.bold('country')}: ${country}, \
+${chalk.blue.bold('shipping')}: ${shipping}`,
+    );
+    await new Promise(r => setTimeout(r, 1500));
+
+    return {
+      defaults: { ...formDefaults },
+      error: '',
+      msg: `submitted! (${name}, ${country}, ${shipping})`,
+    };
+  }
+
+  // type === 'save'
+
+  await new Promise(r => setTimeout(r, 1000));
+
+  if (
+    typeof name === 'string' &&
+    (country === 'cn' || country === 'us') &&
+    (shipping === 'DHL' || shipping === 'Fedex' || shipping === 'US Post')
+  ) {
+    return {
+      defaults: { name, country, shipping },
+      error: '',
+      msg: 'saved!',
+    };
+  }
+
+  return {
+    defaults: { name, country, shipping },
+    error: 'error!',
+    msg: '',
+  };
+}
 
 type ActionFunc = (formData: FormData) => void | Promise<void>;
+
+interface PurchaseFormValue {
+  name: string;
+  country: '' | 'cn' | 'us';
+  shipping: '' | 'DHL' | 'Fedex' | 'US Post';
+}
+
+interface PurchaseActionState {
+  defaults: PurchaseFormValue;
+  msg: string;
+  error: string;
+}
+
+interface PurchasePayload {
+  type: 'submit' | 'save';
+  data: FormData;
+}
