@@ -43,13 +43,9 @@ function AlbumPurchaseFields({ defaultValues, saveAction }: { defaultValues: Pur
       </div>
 
       <label htmlFor={shipId}>Shipping:</label>
-      <select
-        key={defaultValues.shipping} /* 这里若不通过key来重置select,则无法更新select的"defaultValue" */
-        name="shipping"
-        id={shipId}
-        defaultValue={defaultValues.shipping}
-      >
-        <option value="">-</option>
+      {/* 这里若不通过key来重置select,则无法更新select的"defaultValue" */}
+      <select key={defaultValues.shipping} name="shipping" id={shipId}>
+        <option value="-">-</option>
         <option value="DHL">DHL</option>
         <option value="Fedex">Fedex</option>
         <option value="US Post">US Post</option>
