@@ -18,6 +18,7 @@ import OrderCalc from './OrderCalc.js';
 import TooltipButton from './TooltipButton.js';
 import AlbumLoader from './Albums.js';
 import FancyBorder from './FancyBorder.js';
+import PrintPage from './PrintPage.js';
 
 export default function App() {
   const [index, setIndex] = useState(0);
@@ -43,6 +44,10 @@ export default function App() {
         <TooltipButton style={{ fontSize: '1.2rem' }} tooltip={<h4>Hello Tooltip!</h4>}>
           Tooltip Button
         </TooltipButton>
+
+        <FancyWrapper>
+          <PrintPage />
+        </FancyWrapper>
 
         <FancyWrapper>
           <AlbumLoader></AlbumLoader>
